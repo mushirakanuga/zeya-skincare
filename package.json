@@ -1,0 +1,14 @@
+{
+  "name": "zeya-skincare",
+  "version": "1.0.0",
+  "description": "ZEYA SKINCARE editorial luxury skincare website with SQLite + scrypt authentication and session management.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/auth.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}

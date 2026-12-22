@@ -1,0 +1,14 @@
+# User database & sessions (never commit local credentials/data)
+data/
+*.db
+*.db-journal
+*.db-wal
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

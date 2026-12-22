@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — ZEYA SKINCARE</title>
+  <meta name="description"
+    content="Explore ZEYA SKINCARE personalized skincare consultations, diagnostic skin analysis, barrier recovery protocols, and bespoke routine curation.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/auth.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="ZEYA SKINCARE Home">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.1"></circle>
+            <path d="M16 7C19.5 11.5 19.5 20.5 16 25C12.5 20.5 12.5 11.5 16 7Z" stroke="currentColor"
+              stroke-width="1.1"></path>
+            <path d="M9 16C13.5 13.5 18.5 13.5 23 16" stroke="#A58B70" stroke-width="1.1"></path>
+          </svg>
+        </span>
+        <span class="brand-logo__text">
+          <span class="brand-logo__name">ZEYA</span>
+          <span class="brand-logo__sub">SKINCARE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link is-active" aria-current="page">Services</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="account.html" class="nav-account-link" data-auth-nav-link>
+          <span class="nav-account-dot" aria-hidden="true"></span>
+          <span data-auth-nav-label>Sign In</span>
+        </a>
+        <a href="index.html#collection" class="btn btn--primary btn--sm">Discover Our Collection</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
+          aria-label="Open navigation menu">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-menu__link">Home <span aria-hidden="true">01</span></a>
+      <a href="about.html" class="mobile-menu__link">About <span aria-hidden="true">02</span></a>
+      <a href="services.html" class="mobile-menu__link is-active">Services <span aria-hidden="true">03</span></a>
+      <a href="contact.html" class="mobile-menu__link">Contact <span aria-hidden="true">04</span></a>
+      <a href="account.html" class="mobile-menu__link" data-auth-mobile-link>
+        <span data-auth-mobile-label>Sign In / Register</span> <span aria-hidden="true">05</span>
+      </a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a href="index.html#collection" class="btn btn--primary mobile-menu__cta">Discover Our Collection</a>
+      <p class="mobile-menu__meta">concierge@zeyaskincare.com &middot; Paris &middot; Geneva</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         Services Page Hero
+         ==================================================================== -->
+    <section class="page-hero" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="page-hero__inner">
+          <span class="eyebrow hero-reveal">Atelier Consultations</span>
+          <h1 id="services-heading" class="display-title page-hero__title hero-reveal">
+            CLINICAL CARE, <span class="italic-serif">TAILORED TO YOU.</span>
+          </h1>
+          <p class="lead-copy hero-reveal">
+            True skin transformation begins with precision listening. Our specialists evaluate your barrier hydration,
+            environmental stressors, and current actives to design a calm, disciplined protocol.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Six Signature Services Grid
+         ==================================================================== -->
+    <section class="section section--ivory" aria-labelledby="services-grid-heading">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-header__copy">
+            <span class="eyebrow">Six Curated Disciplines</span>
+            <h2 id="services-grid-heading" class="section-title">
+              Diagnostic &amp; <span class="italic-serif">Restorative Services</span>
+            </h2>
+          </div>
+          <p class="body-copy" style="max-width: 380px;">
+            Available privately in our Geneva and Paris sanctuaries or via high-definition remote consultation.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- 1. Personalized Skincare Consultation -->
+          <article id="service-consultation" class="service-card">
+            <div class="service-card__media">
+              <span class="service-card__num">01</span>
+              <img src="images/service-suite.jpg" alt="Minimalist travertine private skincare consultation suite"
+                loading="lazy">
+            </div>
+            <div class="service-card__body">
+              <span class="service-card__meta">45 Minutes &middot; Private Session</span>
+              <h3 class="service-card__title">Personalized Skincare Consultation</h3>
+              <p class="service-card__desc">
+                One-on-one session with a senior dermal specialist examining lifestyle triggers, climate shifts,
+                sensitivity patterns, and long-term complexion objectives.
+              </p>
+              <a href="contact.html?service=Personalized%20Skincare%20Consultation" class="text-link">
+                Learn More <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Professional Skin Analysis -->
+          <article id="service-analysis" class="service-card">
+            <div class="service-card__media">
+              <span class="service-card__num">02</span>
+              <img src="images/science-lab.jpg" alt="Diagnostic skin analysis instruments and apothecary glassware"
+                loading="lazy">
+            </div>
+            <div class="service-card__body">
+              <span class="service-card__meta">30 Minutes &middot; Diagnostic Mapping</span>
+              <h3 class="service-card__title">Professional Skin Analysis</h3>
+              <p class="service-card__desc">
+                Multi-spectral hydration, sebum balance, and transepidermal water loss assessment to reveal sub-surface
+                inflammation before it becomes visible.
+              </p>
+              <a href="contact.html?service=Professional%20Skin%20Analysis" class="text-link">
+                Learn More <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Customized Skincare Routine -->
+          <article id="service-routine" class="service-card">
+            <div class="service-card__media">
+              <span class="service-card__num">03</span>
+              <img src="images/product-cream.jpg" alt="Matte ceramic jar and structured minimalist skincare routine"
+                loading="lazy">
+            </div>
+            <div class="service-card__body">
+              <span class="service-card__meta">AM / PM Architecture</span>
+              <h3 class="service-card__title">Customized Skincare Routine</h3>
+              <p class="service-card__desc">
+                A streamlined morning and evening blueprint calibrating exact application order, dosing intervals,
+                and seasonal adjustments without unnecessary layering.
+              </p>
+              <a href="contact.html?service=Customized%20Skincare%20Routine" class="text-link">
+                Learn More <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Advanced Skin Barrier Care -->
+          <article id="service-barrier" class="service-card">
+            <div class="service-card__media">
+              <span class="service-card__num">04</span>
+              <img src="images/atelier-bottles.jpg"
+                alt="Targeted barrier recovery serums and lipid creams on travertine" loading="lazy">
+            </div>
+            <div class="service-card__body">
+              <span class="service-card__meta">28-Day Recovery Protocol</span>
+              <h3 class="service-card__title">Advanced Skin Barrier Care</h3>
+              <p class="service-card__desc">
+                Intensive soothing guidance designed for over-exfoliated, retinoid-sensitized, or post-aesthetic skin
+                requiring rapid ceramide and lipid replenishment.
+              </p>
+              <a href="contact.html?service=Advanced%20Skin%20Barrier%20Care" class="text-link">
+                Learn More <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. Ingredient and Product Guidance -->
+          <article id="service-guidance" class="service-card">
+            <div class="service-card__media">
+              <span class="service-card__num">05</span>
+              <img src="images/botanicals.jpg" alt="Centella leaves, camellia blossoms, and botanical oil pipettes"
+                loading="lazy">
+            </div>
+            <div class="service-card__body">
+              <span class="service-card__meta">Formulation Audit</span>
+              <h3 class="service-card__title">Ingredient and Product Guidance</h3>
+              <p class="service-card__desc">
+                A thorough INCI audit of your existing vanity shelf to identify conflicting acids, hidden sensitizers,
+                and opportunities to simplify your active ingredients.
+              </p>
+              <a href="contact.html?service=Ingredient%20and%20Product%20Guidance" class="text-link">
+                Learn More <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. Personalized Beauty Recommendations -->
+          <article id="service-recommendations" class="service-card">
+            <div class="service-card__media">
+              <span class="service-card__num">06</span>
+              <img src="images/product-cleanser.jpg"
+                alt="Frosted botanical cleanser bottle with river stone on natural linen" loading="lazy">
+            </div>
+            <div class="service-card__body">
+              <span class="service-card__meta">Ongoing Concierge</span>
+              <h3 class="service-card__title">Personalized Beauty Recommendations</h3>
+              <p class="service-card__desc">
+                Curated formulation pairings matched to your texture preferences, hormonal cycles, and travel schedule,
+                accompanied by 30-day specialist check-ins.
+              </p>
+              <a href="contact.html?service=Personalized%20Beauty%20Recommendations" class="text-link">
+                Learn More <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Services CTA Section
+         ==================================================================== -->
+    <section class="section section--sand" aria-labelledby="services-cta-heading">
+      <div class="container">
+        <div class="cta-banner reveal-up">
+          <span class="eyebrow">Complimentary Assessment</span>
+          <h2 id="services-cta-heading" class="section-title">
+            LET&rsquo;S FIND YOUR PERFECT <span class="italic-serif">SKINCARE ROUTINE.</span>
+          </h2>
+          <p class="lead-copy">
+            Share your current skin concerns with our estheticians and receive a tailored consultation invitation within
+            24 business hours.
+          </p>
+          <div class="cta-banner__actions">
+            <a href="contact.html?service=Personalized%20Skincare%20Consultation" class="btn btn--cream">Request a
+              Consultation</a>
+            <a href="index.html#collection" class="btn btn--accent">Explore Formulations</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand__name">ZEYA SKINCARE</p>
+          <p class="footer-brand__desc">
+            Clinical botanical skincare formulated with Swiss cellular precision and apothecary restraint for long-term
+            barrier harmony.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a href="https://instagram.com" class="footer-social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1"></circle>
+              </svg>
+            </a>
+            <a href="https://pinterest.com" class="footer-social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="Pinterest">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path
+                  d="M9.5 19l1.8-6.8m-1-2.5c0-2 1.6-3.4 3.5-3.4 2 0 3.2 1.3 3.2 3.1 0 2.3-1.2 4.1-3 4.1-.9 0-1.6-.6-1.7-1.4">
+                </path>
+              </svg>
+            </a>
+            <a href="https://facebook.com" class="footer-social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="Facebook">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+            <li><a href="services.html" class="footer-link">Services</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+            <li><a href="account.html" class="footer-link">Client Account</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Services</h3>
+          <ul class="footer-links">
+            <li><a href="services.html#service-consultation" class="footer-link">Skincare Consultation</a></li>
+            <li><a href="services.html#service-analysis" class="footer-link">Skin Analysis</a></li>
+            <li><a href="services.html#service-routine" class="footer-link">Customized Routine</a></li>
+            <li><a href="services.html#service-barrier" class="footer-link">Barrier Care</a></li>
+            <li><a href="services.html#service-guidance" class="footer-link">Ingredient Guidance</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Concierge &amp; Journal</h3>
+          <p class="footer-link" style="transform:none;">concierge@zeyaskincare.com</p>
+          <p class="footer-link" style="transform:none; margin-top:0.25rem;">9912367091 &middot; Valsad &middot; Inida
+          </p>
+
+          <form class="footer-newsletter-form" data-newsletter-form novalidate>
+            <label for="footer-newsletter-services" class="sr-only">Email address for newsletter</label>
+            <input id="footer-newsletter-services" type="email" class="footer-input"
+              placeholder="Your email for research notes" autocomplete="email" required>
+            <button type="submit" class="btn btn--accent btn--sm">Join Journal</button>
+            <div class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-current-year>2026</span> ZEYA SKINCARE. All rights reserved.</p>
+        <p>Formulated in small batches &middot; Cruelty-free &middot; Dermatologist evaluated</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

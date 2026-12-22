@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Account — ZEYA SKINCARE</title>
+  <meta name="description"
+    content="Sign in or register for a private ZEYA SKINCARE client account with encrypted credentials and personalized skin profile management.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/auth.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="ZEYA SKINCARE Home">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.1"></circle>
+            <path d="M16 7C19.5 11.5 19.5 20.5 16 25C12.5 20.5 12.5 11.5 16 7Z" stroke="currentColor"
+              stroke-width="1.1"></path>
+            <path d="M9 16C13.5 13.5 18.5 13.5 23 16" stroke="#A58B70" stroke-width="1.1"></path>
+          </svg>
+        </span>
+        <span class="brand-logo__text">
+          <span class="brand-logo__name">ZEYA</span>
+          <span class="brand-logo__sub">SKINCARE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="account.html" class="nav-account-link is-active" data-auth-nav-link aria-current="page">
+          <span class="nav-account-dot" aria-hidden="true"></span>
+          <span data-auth-nav-label>Sign In</span>
+        </a>
+        <a href="index.html#collection" class="btn btn--primary btn--sm">Discover Our Collection</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
+          aria-label="Open navigation menu">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-menu__link">Home <span aria-hidden="true">01</span></a>
+      <a href="about.html" class="mobile-menu__link">About <span aria-hidden="true">02</span></a>
+      <a href="services.html" class="mobile-menu__link">Services <span aria-hidden="true">03</span></a>
+      <a href="contact.html" class="mobile-menu__link">Contact <span aria-hidden="true">04</span></a>
+      <a href="account.html" class="mobile-menu__link is-active" data-auth-mobile-link>
+        <span data-auth-mobile-label>Sign In / Register</span> <span aria-hidden="true">05</span>
+      </a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a href="index.html#collection" class="btn btn--primary mobile-menu__cta">Discover Our Collection</a>
+      <p class="mobile-menu__meta">concierge@zeyaskincare.com &middot; India &middot; Valsad</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="account-heading">
+      <div class="container">
+        <div class="page-hero__inner">
+          <span class="eyebrow hero-reveal">Private Client Portal</span>
+          <h1 id="account-heading" class="display-title page-hero__title hero-reveal">
+            YOUR ZEYA <span class="italic-serif">ATELIER ACCOUNT.</span>
+          </h1>
+          <p class="lead-copy hero-reveal">
+            Manage your skin barrier profile, personalize consultation preferences, and access your private client
+            session securely.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ivory" aria-label="Client authentication and profile">
+      <div class="container auth-shell">
+        <aside class="contact-info-card reveal-up">
+          <div>
+            <span class="eyebrow">Security Architecture</span>
+            <h2 class="card-title" style="margin-bottom: 0.75rem;">Protected Client Credentials</h2>
+            <p class="body-copy">
+              Your ZEYA SKINCARE client portal is backed by server-side cryptographic encryption and isolated session
+              tokens.
+            </p>
+          </div>
+
+          <div class="auth-security-list">
+            <div class="auth-security-item">
+              <span class="auth-security-idx">01</span>
+              <div>
+                <h3 class="philosophy-item__title">Scrypt Password Encryption</h3>
+                <p class="body-copy">Passwords are never stored in plain text—each uses a unique 16-byte random salt and
+                  constant-time verification.</p>
+              </div>
+            </div>
+            <div class="auth-security-item">
+              <span class="auth-security-idx">02</span>
+              <div>
+                <h3 class="philosophy-item__title">HttpOnly Session Cookies</h3>
+                <p class="body-copy">Session tokens are SHA-256 hashed in SQLite and inaccessible to client-side
+                  JavaScript (`HttpOnly; SameSite=Lax`).</p>
+              </div>
+            </div>
+            <div class="auth-security-item">
+              <span class="auth-security-idx">03</span>
+              <div>
+                <h3 class="philosophy-item__title">Session Rotation &amp; Expiry</h3>
+                <p class="body-copy">Sessions expire automatically after 7 days and rotate cleanly upon sign-in or
+                  sign-out.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="auth-card reveal-up">
+          <div id="auth-server-notice" class="form-feedback form-feedback--error" style="margin-bottom: 1.5rem;"
+            role="status">
+            Backend server not detected. Start the Node server with <code>npm start</code> (or
+            <code>node server.js</code>) and open <a href="http://127.0.0.1:3000/account.html"
+              style="text-decoration:underline; font-weight:600;">http://127.0.0.1:3000/account.html</a>.
+          </div>
+
+          <!-- Logged-Out View: Sign In / Create Account -->
+          <div id="auth-guest-view">
+            <div class="auth-tabs" role="tablist" aria-label="Account access modes">
+              <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" data-auth-tab="login">
+                Sign In
+              </button>
+              <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-tab="register">
+                Create Account
+              </button>
+            </div>
+
+            <!-- Sign In Panel -->
+            <form id="login-form" class="form-grid auth-panel" data-auth-panel="login" novalidate>
+              <div class="form-field">
+                <label for="login-email" class="form-label">Email Address <span class="form-label__req">*</span></label>
+                <input id="login-email" type="email" class="form-control" placeholder="name@domain.com"
+                  autocomplete="email" required>
+              </div>
+
+              <div class="form-field">
+                <label for="login-password" class="form-label">Password <span class="form-label__req">*</span></label>
+                <div class="password-wrap">
+                  <input id="login-password" type="password" class="form-control" placeholder="Enter your password"
+                    autocomplete="current-password" required>
+                  <button type="button" class="password-toggle" data-toggle-password="login-password"
+                    aria-label="Show password">
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn--primary" style="width:100%;">Sign In to Atelier</button>
+              </div>
+              <div id="login-status" class="form-feedback" role="alert" aria-live="polite"></div>
+            </form>
+
+            <!-- Create Account Panel -->
+            <form id="register-form" class="form-grid auth-panel" data-auth-panel="register" hidden novalidate>
+              <div class="form-field">
+                <label for="register-name" class="form-label">Full Name <span class="form-label__req">*</span></label>
+                <input id="register-name" type="text" class="form-control" placeholder="e.g., Camille Laurent"
+                  autocomplete="name" required>
+              </div>
+
+              <div class="form-field">
+                <label for="register-email" class="form-label">Email Address <span
+                    class="form-label__req">*</span></label>
+                <input id="register-email" type="email" class="form-control" placeholder="name@domain.com"
+                  autocomplete="email" required>
+              </div>
+
+              <div class="form-field">
+                <label for="register-skin-type" class="form-label">Primary Skin Profile</label>
+                <select id="register-skin-type" class="form-control">
+                  <option value="Normal">Normal</option>
+                  <option value="Dry &amp; Dehydrated">Dry &amp; Dehydrated</option>
+                  <option value="Sensitive &amp; Reactive">Sensitive &amp; Reactive</option>
+                  <option value="Combination">Combination</option>
+                  <option value="Barrier-Compromised">Barrier-Compromised</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="register-password" class="form-label">Password (min 8 chars) <span
+                    class="form-label__req">*</span></label>
+                <div class="password-wrap">
+                  <input id="register-password" type="password" class="form-control" placeholder="At least 8 characters"
+                    autocomplete="new-password" required>
+                  <button type="button" class="password-toggle" data-toggle-password="register-password"
+                    aria-label="Show password">
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="register-confirm" class="form-label">Confirm Password <span
+                    class="form-label__req">*</span></label>
+                <input id="register-confirm" type="password" class="form-control" placeholder="Re-enter your password"
+                  autocomplete="new-password" required>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn--primary" style="width:100%;">Create Encrypted Account</button>
+              </div>
+              <div id="register-status" class="form-feedback" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Logged-In View: Authenticated Client Profile -->
+          <div id="auth-profile-view" hidden>
+            <div class="profile-header">
+              <div>
+                <span class="eyebrow">Active Session</span>
+                <h2 class="section-title" style="font-size: clamp(1.75rem, 3vw, 2.35rem);">
+                  Welcome, <span id="profile-name-display" class="italic-serif">Client</span>
+                </h2>
+              </div>
+              <button id="logout-btn" type="button" class="btn btn--secondary btn--sm">Sign Out</button>
+            </div>
+
+            <div class="profile-meta-grid">
+              <div class="profile-meta-box">
+                <p class="profile-meta-box__label">Registered Email</p>
+                <p id="profile-email-display" class="profile-meta-box__value">—</p>
+              </div>
+              <div class="profile-meta-box">
+                <p class="profile-meta-box__label">Skin Profile</p>
+                <p id="profile-skin-display" class="profile-meta-box__value">—</p>
+              </div>
+              <div class="profile-meta-box" style="grid-column: 1 / -1;">
+                <p class="profile-meta-box__label">Member Since</p>
+                <p id="profile-since-display" class="profile-meta-box__value">—</p>
+              </div>
+            </div>
+
+            <form id="profile-form" class="form-grid" novalidate>
+              <div class="form-field">
+                <label for="profile-name" class="form-label">Update Full Name</label>
+                <input id="profile-name" type="text" class="form-control" required>
+              </div>
+
+              <div class="form-field">
+                <label for="profile-skin-type" class="form-label">Update Skin Profile</label>
+                <select id="profile-skin-type" class="form-control">
+                  <option value="Normal">Normal</option>
+                  <option value="Dry &amp; Dehydrated">Dry &amp; Dehydrated</option>
+                  <option value="Sensitive &amp; Reactive">Sensitive &amp; Reactive</option>
+                  <option value="Combination">Combination</option>
+                  <option value="Barrier-Compromised">Barrier-Compromised</option>
+                </select>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <button type="submit" class="btn btn--primary">Save Profile Preferences</button>
+                <a href="services.html" class="btn btn--secondary">Explore Services</a>
+              </div>
+              <div id="profile-status" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand__name">ZEYA SKINCARE</p>
+          <p class="footer-brand__desc">
+            Clinical botanical skincare formulated with Swiss cellular precision and apothecary restraint for long-term
+            barrier harmony.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a href="https://instagram.com" class="footer-social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1"></circle>
+              </svg>
+            </a>
+            <a href="https://pinterest.com" class="footer-social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="Pinterest">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path
+                  d="M9.5 19l1.8-6.8m-1-2.5c0-2 1.6-3.4 3.5-3.4 2 0 3.2 1.3 3.2 3.1 0 2.3-1.2 4.1-3 4.1-.9 0-1.6-.6-1.7-1.4">
+                </path>
+              </svg>
+            </a>
+            <a href="https://facebook.com" class="footer-social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="Facebook">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+            <li><a href="services.html" class="footer-link">Services</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+            <li><a href="account.html" class="footer-link">Client Account</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Services</h3>
+          <ul class="footer-links">
+            <li><a href="services.html#service-consultation" class="footer-link">Skincare Consultation</a></li>
+            <li><a href="services.html#service-analysis" class="footer-link">Skin Analysis</a></li>
+            <li><a href="services.html#service-routine" class="footer-link">Customized Routine</a></li>
+            <li><a href="services.html#service-barrier" class="footer-link">Barrier Care</a></li>
+            <li><a href="services.html#service-guidance" class="footer-link">Ingredient Guidance</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Concierge &amp; Journal</h3>
+          <p class="footer-link" style="transform:none;">concierge@zeyaskincare.com</p>
+          <p class="footer-link" style="transform:none; margin-top:0.25rem;">9912367091 &middot; Valsad &middot; India
+          </p>
+
+          <form class="footer-newsletter-form" data-newsletter-form novalidate>
+            <label for="footer-newsletter-account" class="sr-only">Email address for newsletter</label>
+            <input id="footer-newsletter-account" type="email" class="footer-input"
+              placeholder="Your email for research notes" autocomplete="email" required>
+            <button type="submit" class="btn btn--accent btn--sm">Join Journal</button>
+            <div class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-current-year>2026</span> ZEYA SKINCARE. All rights reserved.</p>
+        <p>Formulated in small batches &middot; Cruelty-free &middot; Dermatologist evaluated</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

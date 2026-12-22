@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZEYA SKINCARE — Biocellular Luxury Skincare</title>
+  <meta name="description"
+    content="ZEYA SKINCARE crafts clinically calibrated, botanical biocellular skincare formulations engineered for profound skin barrier repair and cellular longevity.">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Libraries: Three.js & GSAP -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script defer src="js/main.js"></script>
+  <script defer src="js/skin3d.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/auth.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ======================================================================
+       Header & Navigation
+       ====================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="ZEYA SKINCARE Home">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.1"></circle>
+            <path d="M16 7C19.5 11.5 19.5 20.5 16 25C12.5 20.5 12.5 11.5 16 7Z" stroke="currentColor"
+              stroke-width="1.1"></path>
+            <path d="M9 16C13.5 13.5 18.5 13.5 23 16" stroke="#A58B70" stroke-width="1.1"></path>
+          </svg>
+        </span>
+        <span class="brand-logo__text">
+          <span class="brand-logo__name">ZEYA</span>
+          <span class="brand-logo__sub">SKINCARE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link is-active" aria-current="page">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="account.html" class="nav-account-link" data-auth-nav-link>
+          <span class="nav-account-dot" aria-hidden="true"></span>
+          <span data-auth-nav-label>Sign In</span>
+        </a>
+        <a href="#collection" class="btn btn--primary btn--sm">Discover Our Collection</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
+          aria-label="Open navigation menu">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Down Drawer -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-menu__link is-active">Home <span aria-hidden="true">01</span></a>
+      <a href="about.html" class="mobile-menu__link">About <span aria-hidden="true">02</span></a>
+      <a href="services.html" class="mobile-menu__link">Services <span aria-hidden="true">03</span></a>
+      <a href="contact.html" class="mobile-menu__link">Contact <span aria-hidden="true">04</span></a>
+      <a href="account.html" class="mobile-menu__link" data-auth-mobile-link>
+        <span data-auth-mobile-label>Sign In / Register</span> <span aria-hidden="true">05</span>
+      </a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a href="#collection" class="btn btn--primary mobile-menu__cta">Discover Our Collection</a>
+      <p class="mobile-menu__meta">concierge@zeyaskincare.com &middot; india &middot; valsad</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         Hero Section + Animated 3D Skin Cross-Section
+         ==================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero__organic-shape hero__organic-shape--one" aria-hidden="true"></div>
+      <div class="hero__organic-shape hero__organic-shape--two" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="eyebrow hero-reveal">Biocellular Formulation &middot; Lab Crafted</span>
+          <h1 id="hero-heading" class="display-title hero__title hero-reveal">
+            FOLLOW THE ART OF <span class="italic-serif">SKIN REPAIR.</span>
+          </h1>
+          <p class="lead-copy hero__desc hero-reveal">
+            ZEYA SKINCARE unites Swiss cellular biotechnology with cold-pressed botanical actives
+            to restore lipid equilibrium, calm reactivity, and awaken deep epidermal resilience.
+          </p>
+
+          <div class="hero__cta-group hero-reveal">
+            <a href="#collection" class="btn btn--primary">Explore Our Collection</a>
+            <a href="#science" class="btn btn--secondary">Discover Our Science</a>
+          </div>
+
+          <div class="hero__metrics hero-reveal">
+            <div>
+              <p class="hero__metric-val">94%</p>
+              <p class="hero__metric-label">Barrier Recovery</p>
+            </div>
+            <div>
+              <p class="hero__metric-val">72h</p>
+              <p class="hero__metric-label">Cellular Hydration</p>
+            </div>
+            <div>
+              <p class="hero__metric-val">pH 5.2</p>
+              <p class="hero__metric-label">Microbiome Safe</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__arch">
+            <div class="hero__pill-tag hero__pill-tag--top">
+              <span class="hero__pill-dot" aria-hidden="true"></span>
+              <span>Bio-Peptide Complex 12%</span>
+            </div>
+
+            <div class="hero__bottle-wrap">
+              <img src="images/hero-serum.jpg" alt="ZEYA SKINCARE amber glass cellular repair serum dropper bottle"
+                class="hero__bottle-img" width="768" height="1024">
+              <div class="hero__bottle-shadow" aria-hidden="true"></div>
+            </div>
+
+            <div class="hero__pill-tag hero__pill-tag--bottom">
+              <span class="hero__pill-dot" aria-hidden="true"></span>
+              <span>Clinically Tested &middot; 30 ml</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated 3D Skin Cross-Section -->
+      <div class="skin-stage" id="skin-3d-section" aria-label="Interactive 3D visualization of skin barrier layers">
+        <div class="container">
+          <div class="skin-stage__header">
+            <div>
+              <span class="eyebrow">Sub-Epidermal Architecture</span>
+              <h2 class="skin-stage__title">
+                Multi-Depth Cellular Renewal <span class="italic-serif">in Motion</span>
+              </h2>
+            </div>
+
+            <div class="skin-stage__legend" aria-hidden="true">
+              <span class="skin-legend-item">
+                <span class="skin-legend-swatch" style="background:#FCE5D7;"></span>
+                Stratum Corneum
+              </span>
+              <span class="skin-legend-item">
+                <span class="skin-legend-swatch" style="background:#F6BEB0;"></span>
+                Epidermal Matrix
+              </span>
+              <span class="skin-legend-item">
+                <span class="skin-legend-swatch" style="background:#E8988C;"></span>
+                Dermal Cushion
+              </span>
+              <span class="skin-legend-item">
+                <span class="skin-legend-swatch" style="background:#C9A982;"></span>
+                Bio-Peptide Delivery
+              </span>
+            </div>
+          </div>
+
+          <div class="skin-canvas-shell" id="skin-canvas-shell">
+            <!-- Soft organic CSS 3D strata depth layers -->
+            <div class="skin-layers-backdrop" aria-hidden="true">
+              <div class="skin-layer-band skin-layer-band--stratum"></div>
+              <div class="skin-layer-band skin-layer-band--epidermis"></div>
+              <div class="skin-layer-band skin-layer-band--dermis"></div>
+            </div>
+
+            <!-- Interactive Three.js WebGL Cellular Cross-Section -->
+            <canvas id="skin3d-canvas" role="img"
+              aria-label="3D animated organic skin cell layers absorbing botanical peptides"></canvas>
+
+            <div class="skin-annotations" aria-hidden="true">
+              <div class="skin-callout">
+                <span class="skin-callout__idx">01</span>
+                <span>Lipid Barrier Shield</span>
+              </div>
+              <div class="skin-callout skin-callout--right">
+                <span class="skin-callout__idx">02</span>
+                <span>Dermal Collagen Matrix</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         1. Featured Skincare Products
+         ==================================================================== -->
+    <section id="collection" class="section section--ivory" aria-labelledby="collection-heading">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-header__copy">
+            <span class="eyebrow">Curated Formulations</span>
+            <h2 id="collection-heading" class="section-title">
+              Essential Rituals for <span class="italic-serif">Barrier Restoration</span>
+            </h2>
+          </div>
+          <a href="services.html" class="text-link">
+            Book a Routine Assessment <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="products-grid">
+          <article class="product-card">
+            <div class="product-card__media">
+              <span class="product-card__badge">Signature Hero</span>
+              <img src="images/hero-serum.jpg" alt="Cellular Repair Serum in frosted amber dropper bottle"
+                class="product-card__img" loading="lazy">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Concentrated Treatment</span>
+              <h3 class="product-card__title">No. 01 Cellular Repair Serum</h3>
+              <p class="product-card__desc">
+                Bio-fermented tri-peptides and niacinamide engineered to calm micro-inflammation and visibly refine
+                texture.
+              </p>
+              <div class="product-card__footer">
+                <span class="product-card__price">145</span>
+                <a href="services.html" class="text-link">Consult <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__media">
+              <span class="product-card__badge">Barrier Care</span>
+              <img src="images/product-cream.jpg" alt="Velvet Lipid Recovery Cream in matte cream ceramic jar"
+                class="product-card__img" loading="lazy">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Deep Emulsion</span>
+              <h3 class="product-card__title">No. 02 Lipid Recovery Cream</h3>
+              <p class="product-card__desc">
+                Biomimetic ceramides and squalane cushion compromised skin with breathable 72-hour moisture retention.
+              </p>
+              <div class="product-card__footer">
+                <span class="product-card__price">180</span>
+                <a href="services.html" class="text-link">Consult <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__media">
+              <span class="product-card__badge">pH 5.2 Balanced</span>
+              <img src="images/product-cleanser.jpg" alt="Botanical Silk Cleanser in frosted glass pump bottle"
+                class="product-card__img" loading="lazy">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">First Step Ritual</span>
+              <h3 class="product-card__title">No. 03 Botanical Silk Cleanser</h3>
+              <p class="product-card__desc">
+                Non-stripping oat amino gel that dissolves urban impurities while preserving the acid mantle.
+              </p>
+              <div class="product-card__footer">
+                <span class="product-card__price">780</span>
+                <a href="services.html" class="text-link">Consult <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__media">
+              <span class="product-card__badge">Night Renewal</span>
+              <img src="images/product-elixir.jpg" alt="Nocturnal Camellia Elixir in amber apothecary glass"
+                class="product-card__img" loading="lazy">
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__cat">Botanical Oil</span>
+              <h3 class="product-card__title">No. 04 Nocturnal Camellia Elixir</h3>
+              <p class="product-card__desc">
+                Cold-pressed white camellia, bakuchiol, and lipid-soluble vitamin C for luminous morning clarity.
+              </p>
+              <div class="product-card__footer">
+                <span class="product-card__price">980</span>
+                <a href="services.html" class="text-link">Consult <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. Our Skincare Philosophy
+         ==================================================================== -->
+    <section id="philosophy" class="section section--sand" aria-labelledby="philosophy-heading">
+      <div class="container split-editorial">
+        <div class="split-editorial__media reveal-up">
+          <div class="editorial-frame editorial-frame--arch parallax-media">
+            <img src="images/service-suite.jpg"
+              alt="ZEYA SKINCARE minimalist travertine skincare studio and treatment counter" loading="lazy">
+          </div>
+          <div class="editorial-float-card">
+            <p class="editorial-float-card__num">0%</p>
+            <p class="editorial-float-card__text">
+              Synthetic fragrance, silicones, drying alcohols, or harsh surfactants in every bottle.
+            </p>
+          </div>
+        </div>
+
+        <div class="reveal-up">
+          <span class="eyebrow">Our Philosophy</span>
+          <h2 id="philosophy-heading" class="section-title">
+            Quiet Science Over <span class="italic-serif">Aggressive Correction</span>
+          </h2>
+          <p class="lead-copy" style="margin-top: 1.25rem;">
+            Modern skin rarely suffers from a lack of actives—it suffers from barrier fatigue.
+            We formulate to cooperate with your skin's innate intelligence rather than overwhelm it.
+          </p>
+
+          <div class="philosophy-list">
+            <div class="philosophy-item">
+              <span class="philosophy-item__num">01</span>
+              <div>
+                <h3 class="philosophy-item__title">Biomimetic Compatibility</h3>
+                <p class="body-copy">Every emulsion mirrors the lamellar lipid structure of healthy human stratum
+                  corneum.</p>
+              </div>
+            </div>
+            <div class="philosophy-item">
+              <span class="philosophy-item__num">02</span>
+              <div>
+                <h3 class="philosophy-item__title">Clinical Minimalism</h3>
+                <p class="body-copy">Fewer, higher-purity molecules dosed at exact therapeutic thresholds for measurable
+                  repair.</p>
+              </div>
+            </div>
+            <div class="philosophy-item">
+              <span class="philosophy-item__num">03</span>
+              <div>
+                <h3 class="philosophy-item__title">Sensory Restraint</h3>
+                <p class="body-copy">Silky textures, neutral warm botanical notes, and UV-protective amber glass
+                  preservation.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="about.html" class="btn btn--primary">Read Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. Key Ingredients Section
+         ==================================================================== -->
+    <section id="ingredients" class="section section--ivory" aria-labelledby="ingredients-heading">
+      <div class="container ingredients-layout">
+        <div class="reveal-up">
+          <span class="eyebrow">Traceable Actives</span>
+          <h2 id="ingredients-heading" class="section-title">
+            Botanical Purity Meets <span class="italic-serif">Molecular Precision</span>
+          </h2>
+          <p class="lead-copy" style="margin-top: 1.25rem; margin-bottom: 2rem;">
+            Each raw extract is harvested at peak phytonutrient density and standardized in our
+            laboratory to guarantee consistent cellular bioavailability.
+          </p>
+          <div class="editorial-frame parallax-media">
+            <img src="images/botanicals.jpg"
+              alt="Fresh centella leaves, white camellia blossoms, and glass lab pipettes with botanical oil"
+              loading="lazy">
+          </div>
+        </div>
+
+        <div class="ingredients-grid">
+          <article class="ingredient-card">
+            <p class="ingredient-card__origin">Madagascar &middot; Cold-Extracted</p>
+            <h3 class="ingredient-card__title">Centella Asiatica Triterpenes</h3>
+            <p class="body-copy">
+              Purified madecassoside and asiaticoside accelerate micro-repair and visibly quiet redness in reactive
+              complexions.
+            </p>
+            <span class="ingredient-card__conc">4.5% Standardized</span>
+          </article>
+
+          <article class="ingredient-card">
+            <p class="ingredient-card__origin">Jeju Island &middot; First Press</p>
+            <h3 class="ingredient-card__title">White Camellia Seed Lipid</h3>
+            <p class="body-copy">
+              Rich in oleic omega-9 fatty acids that replenish depleted lipid bilayers without congestion.
+            </p>
+            <span class="ingredient-card__conc">12% Bio-Active</span>
+          </article>
+
+          <article class="ingredient-card">
+            <p class="ingredient-card__origin">valsad Bio-Lab &middot; Fermented</p>
+            <h3 class="ingredient-card__title">Ceramide NP, AP &amp; EOP</h3>
+            <p class="body-copy">
+              Skin-identical triple ceramides combined with cholesterol to rebuild moisture-retaining cellular mortar.
+            </p>
+            <span class="ingredient-card__conc">3:1:1 Optimal Ratio</span>
+          </article>
+
+          <article class="ingredient-card">
+            <p class="ingredient-card__origin">Swiss Alpine &middot; Encapsulated</p>
+            <h3 class="ingredient-card__title">Signal Tri-Peptide Complex</h3>
+            <p class="body-copy">
+              Liposome-delivered amino chains designed to penetrate deeper epidermal layers and support collagen
+              density.
+            </p>
+            <span class="ingredient-card__conc">12% Encapsulated</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. Science and Innovation Section
+         ==================================================================== -->
+    <section id="science" class="section section--cream" aria-labelledby="science-heading">
+      <div class="container">
+        <div class="split-editorial split-editorial--reverse">
+          <div class="split-editorial__media reveal-up">
+            <div class="editorial-frame editorial-frame--gif">
+              <img src="images/skin-animation.gif"
+                alt="Animated visualization of radiant skin and golden serum droplets penetrating multi-layered skin cells"
+                width="508" height="337" loading="lazy">
+              <span class="editorial-frame__caption">
+                <span class="hero__pill-dot" aria-hidden="true"></span>
+                <span>Cellular Absorption Sequence</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="reveal-up">
+            <span class="eyebrow">Science &amp; Innovation</span>
+            <h2 id="science-heading" class="section-title">
+              Engineered for <span class="italic-serif">Sub-Surface Delivery</span>
+            </h2>
+            <p class="lead-copy" style="margin-top: 1.25rem; margin-bottom: 1.5rem;">
+              Active skincare only performs when molecules reach their intended biological target.
+              Our Cold-Lamellar Encapsulation System protects fragile peptides and antioxidants
+              until contact with skin lipids.
+            </p>
+            <p class="body-copy" style="margin-bottom: 2rem;">
+              Every ZEYA SKINCARE batch undergoes independent corneometer hydration testing,
+              transepidermal water loss (TEWL) imaging, and dermatologist tolerance screening
+              across sensitive skin cohorts.
+            </p>
+            <a href="services.html" class="btn btn--secondary">Explore Diagnostic Services</a>
+          </div>
+        </div>
+
+        <div class="science-pillars">
+          <div class="science-pillar">
+            <div class="science-pillar__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 3"></path>
+              </svg>
+            </div>
+            <p class="science-pillar__stat">-41%</p>
+            <h3 class="card-title">Water Loss Reduction</h3>
+            <p class="body-copy">Measured reduction in transepidermal water loss after 14 days of twice-daily use.</p>
+          </div>
+
+          <div class="science-pillar">
+            <div class="science-pillar__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"></path>
+              </svg>
+            </div>
+            <p class="science-pillar__stat">100%</p>
+            <h3 class="card-title">Dermatologist Tested</h3>
+            <p class="body-copy">Formulated for compromised, post-procedure, and rosacea-prone skin barriers.</p>
+          </div>
+
+          <div class="science-pillar">
+            <div class="science-pillar__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 14c4-8 12-8 16 0"></path>
+                <path d="M7 17c3-5 7-5 10 0"></path>
+              </svg>
+            </div>
+            <p class="science-pillar__stat">28 Days</p>
+            <h3 class="card-title">Cellular Turnover Sync</h3>
+            <p class="body-copy">Calibrated to support one complete epidermal renewal cycle without irritation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. Customer Testimonials
+         ==================================================================== -->
+    <section id="testimonials" class="section section--sand" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-header section-header--center reveal-up">
+          <div class="section-header__copy">
+            <span class="eyebrow">Client Perspectives</span>
+            <h2 id="testimonials-heading" class="section-title">
+              Real Skin, <span class="italic-serif">Restored Calm</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="testimonial-card__quote">
+                &ldquo;After years of over-exfoliating, my skin stung at everything. Two weeks on the Cellular Repair
+                Serum and Lipid Cream completely restored my comfort and glow.&rdquo;
+              </p>
+            </div>
+            <div class="testimonial-card__author">
+              <div>
+                <p class="testimonial-card__name">Claire Laurent</p>
+                <p class="testimonial-card__meta">Verified Client &middot; India</p>
+              </div>
+              <span class="product-card__cat">Sensitive Skin</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="testimonial-card__quote">
+                &ldquo;The consultation transformed how I layer actives. The textures feel impossibly refined—weightless
+                yet deeply nourishing even through Swiss winter air.&rdquo;
+              </p>
+            </div>
+            <div class="testimonial-card__author">
+              <div>
+                <p class="testimonial-card__name">Nadia Al-Mansoor</p>
+                <p class="testimonial-card__meta">Verified Client &middot; valsad</p>
+              </div>
+              <span class="product-card__cat">Dry &amp; Reactive</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="testimonial-card__quote">
+                &ldquo;As a cosmetic physician, I rarely see formulas this disciplined. ZEYA SKINCARE bridges clinical
+                efficacy with true apothecary elegance.&rdquo;
+              </p>
+            </div>
+            <div class="testimonial-card__author">
+              <div>
+                <p class="testimonial-card__name">Dr. Hannah Mercer</p>
+                <p class="testimonial-card__meta">Aesthetic Practitioner &middot; London</p>
+              </div>
+              <span class="product-card__cat">Post-Procedure</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. Newsletter Subscription
+         ==================================================================== -->
+    <section id="newsletter" class="section section--ivory" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box reveal-up">
+          <div>
+            <span class="eyebrow">The Editorial Journal</span>
+            <h2 id="newsletter-heading" class="section-title">
+              Private Notes on <span class="italic-serif">Skin Longevity</span>
+            </h2>
+            <p class="body-copy" style="margin-top: 1rem;">
+              Receive seasonal barrier protocols, formulation research briefs, and early access to small-batch
+              apothecary releases.
+            </p>
+          </div>
+
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label for="home-newsletter-email" class="sr-only">Email address</label>
+            <div class="newsletter-form__row">
+              <input id="home-newsletter-email" type="email" class="input-minimal"
+                placeholder="Enter your email address" autocomplete="email" required>
+              <button type="submit" class="btn btn--primary">Subscribe</button>
+            </div>
+            <p class="form-note">Curated monthly dispatches. Unsubscribe at any time.</p>
+            <div class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. Final CTA Section
+         ==================================================================== -->
+    <section class="section section--ivory" style="padding-top: 0;" aria-labelledby="final-cta-heading">
+      <div class="container">
+        <div class="cta-banner reveal-up">
+          <span class="eyebrow">Bespoke Guidance</span>
+          <h2 id="final-cta-heading" class="section-title">
+            BEGIN YOUR CUSTOMIZED <span class="italic-serif">BARRIER RITUAL</span>
+          </h2>
+          <p class="lead-copy">
+            Unsure which formulation your skin requires today? Connect with a ZEYA SKINCARE specialist
+            for a one-on-one diagnostic consultation.
+          </p>
+          <div class="cta-banner__actions">
+            <a href="services.html" class="btn btn--cream">Explore Our Services</a>
+            <a href="contact.html" class="btn btn--accent">Speak With an Advisor</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Shared Premium Footer
+       ====================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand__name">ZEYA SKINCARE</p>
+          <p class="footer-brand__desc">
+            Clinical botanical skincare formulated with Swiss cellular precision and apothecary restraint for long-term
+            barrier harmony.
+          </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a href="https://instagram.com" class="footer-social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1"></circle>
+              </svg>
+            </a>
+            <a href="https://pinterest.com" class="footer-social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="Pinterest">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path
+                  d="M9.5 19l1.8-6.8m-1-2.5c0-2 1.6-3.4 3.5-3.4 2 0 3.2 1.3 3.2 3.1 0 2.3-1.2 4.1-3 4.1-.9 0-1.6-.6-1.7-1.4">
+                </path>
+              </svg>
+            </a>
+            <a href="https://facebook.com" class="footer-social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="Facebook">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+            <li><a href="services.html" class="footer-link">Services</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+            <li><a href="account.html" class="footer-link">Client Account</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Services</h3>
+          <ul class="footer-links">
+            <li><a href="services.html#service-consultation" class="footer-link">Skincare Consultation</a></li>
+            <li><a href="services.html#service-analysis" class="footer-link">Skin Analysis</a></li>
+            <li><a href="services.html#service-routine" class="footer-link">Customized Routine</a></li>
+            <li><a href="services.html#service-barrier" class="footer-link">Barrier Care</a></li>
+            <li><a href="services.html#service-guidance" class="footer-link">Ingredient Guidance</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Concierge &amp; Journal</h3>
+          <p class="footer-link" style="transform:none;">concierge@zeyaskincare.com</p>
+          <p class="footer-link" style="transform:none; margin-top:0.25rem;">9912367091 &middot; valsad &middot;
+            india</p>
+
+          <form class="footer-newsletter-form" data-newsletter-form novalidate>
+            <label for="footer-newsletter-email" class="sr-only">Email address for newsletter</label>
+            <input id="footer-newsletter-email" type="email" class="footer-input"
+              placeholder="Your email for research notes" autocomplete="email" required>
+            <button type="submit" class="btn btn--accent btn--sm">Join Journal</button>
+            <div class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-current-year>2026</span> ZEYA SKINCARE. All rights reserved.</p>
+        <p>Formulated in small batches &middot; Cruelty-free &middot; Dermatologist evaluated</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
